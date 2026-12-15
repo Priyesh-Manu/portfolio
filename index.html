@@ -156,11 +156,70 @@ footer small{display:block;color:var(--mute);font-size:12px}
 
 @media(max-width:860px){
  .svc{grid-template-columns:1fr 1fr}
- .links{display:none}.hero .wrap,.about .wrap,.skills .wrap{grid-template-columns:1fr}
- .portrait{order:-1;max-width:260px}.steps{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}
- .tl:before,.tl .fill,.row:before{display:none}.row,.row.flip{grid-template-columns:1fr;gap:12px}
+ .links{display:none}
+ .hero .wrap,.about .wrap,.skills .wrap{grid-template-columns:1fr}
+
+ /* Responsive hero: portrait centered above the copy */
+ .hero{
+   min-height:100svh;
+   padding:105px 0 65px;
+ }
+ .hero .wrap{
+   grid-template-columns:1fr;
+   gap:32px;
+   text-align:center;
+   justify-items:center;
+ }
+ .hero .wrap > div:first-child{
+   width:100%;
+ }
+ .portrait{
+   order:-1;
+   width:100%;
+   max-width:260px;
+   margin:0 auto;
+   justify-self:center;
+ }
+ .portrait img{
+   display:block;
+   width:100%;
+   max-width:260px;
+   margin:0 auto;
+ }
+ .roles{font-size:11px;letter-spacing:.14em}
+ .status{
+   justify-content:center;
+   flex-wrap:wrap;
+   gap:10px 16px;
+   margin-bottom:24px;
+ }
+ .name{font-size:clamp(52px,14vw,90px)}
+ .tag{margin:24px auto;max-width:520px}
+ .cta{justify-content:center}
+ .glance{justify-content:center}
+ .steps{grid-template-columns:1fr 1fr}
+ .step:nth-child(2){border-right:0}
+ .tl:before,.tl .fill,.row:before{display:none}
+ .row,.row.flip{grid-template-columns:1fr;gap:12px}
  .row .meta,.row.flip .meta,.row.flip .side{text-align:left;order:0}
- .row.flip li:after{display:none}.row.flip li:before{display:inline}.scroll{display:none}
+ .row.flip li:after{display:none}
+ .row.flip li:before{display:inline}
+ .scroll{display:none}
+}
+@media(max-width:520px){
+ .wrap{padding:0 20px}
+ .hero{padding:92px 0 54px}
+ .hero .wrap{gap:26px}
+ .portrait{max-width:220px}
+ .portrait img{max-width:220px}
+ .status{font-size:10px;gap:8px 12px}
+ .roles{font-size:10px}
+ .name{font-size:clamp(44px,13.5vw,70px)}
+ .tag{font-size:17px}
+ .cta .btn{padding:11px 17px}
+ .svc,.steps{grid-template-columns:1fr}
+ .step{border-right:0;border-bottom:1px solid var(--line)}
+ .step:last-child{border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important}
